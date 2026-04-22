@@ -1,0 +1,91 @@
+{
+  "mode": "fine_tune",
+  "metrics": {
+    "n_folds": 56,
+    "mean_fold_mape": 20.66742689794273,
+    "std_fold_mape": 8.675442250313475,
+    "median_fold_mape": 19.672172265689518,
+    "min_fold_mape": 7.448100963160577,
+    "max_fold_mape": 44.58977921465627,
+    "pooled_mape": 20.667426897942732,
+    "pooled_mae": 19.89032212347065,
+    "pooled_rmse": 25.981147125679616,
+    "total_predictions": 392
+  },
+  "segments": {
+    "weekday_vs_weekend": {
+      "Будні": {
+        "count": 280,
+        "mape": 20.193492778537813
+      },
+      "Вихідні": {
+        "count": 112,
+        "mape": 21.852262196455023
+      }
+    },
+    "season": {
+      "Високий сезон": {
+        "count": 150,
+        "mape": 17.07973802735729
+      },
+      "Низький сезон": {
+        "count": 242,
+        "mape": 22.891200991280815
+      }
+    },
+    "forecast_day": {
+      "День 1": {
+        "count": 56,
+        "mape": 17.781403870933666
+      },
+      "День 2": {
+        "count": 56,
+        "mape": 18.368266324094115
+      },
+      "День 3": {
+        "count": 56,
+        "mape": 21.050366132870206
+      },
+      "День 4": {
+        "count": 56,
+        "mape": 22.65415826003984
+      },
+      "День 5": {
+        "count": 56,
+        "mape": 16.43583634853704
+      },
+      "День 6": {
+        "count": 56,
+        "mape": 22.071707604366345
+      },
+      "День 7": {
+        "count": 56,
+        "mape": 26.310249744757893
+      }
+    }
+  },
+  "config": {
+    "model_type": "ensemble",
+    "initial_train_size": 400,
+    "step": 7,
+    "horizon": 7,
+    "n_features": 16,
+    "season_features": "holidays",
+    "residual_correction": true,
+    "residual_alpha": 0.5,
+    "ensemble_weight": "0.5",
+    "window_size": 14,
+    "lstm_units_1": 128,
+    "lstm_units_2": 64,
+    "dropout": 0.3,
+    "lstm_learning_rate": 0.001,
+    "loss": "huber",
+    "huber_delta": 0.3,
+    "log_transform": false,
+    "scaler_type": "minmax",
+    "lgbm_n_estimators": 300,
+    "lgbm_max_depth": 7,
+    "lgbm_learning_rate": 0.05,
+    "lgbm_num_leaves": 31
+  }
+}

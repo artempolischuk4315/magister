@@ -1,0 +1,48 @@
+{
+  "selected_features": [
+    "total_bookings",
+    "cancellation_rate",
+    "std_adr",
+    "avg_lead_time",
+    "avg_booking_changes",
+    "avg_special_requests",
+    "avg_parking",
+    "demand_lag_1",
+    "demand_lag_21",
+    "demand_lag_28",
+    "demand_rolling_7",
+    "demand_rolling_14"
+  ],
+  "lstm_cols": [
+    "demand",
+    "total_bookings",
+    "cancellation_rate",
+    "std_adr",
+    "avg_lead_time",
+    "avg_booking_changes",
+    "avg_special_requests",
+    "avg_parking",
+    "demand_lag_1",
+    "demand_lag_21",
+    "demand_lag_28",
+    "demand_rolling_7",
+    "demand_rolling_14"
+  ],
+  "window_size": 14,
+  "horizon": 7,
+  "n_features": 13,
+  "mape": 15.523643316352457,
+  "mae": 16.008971634536543,
+  "rmse": 20.557356653264065,
+  "avg_mape": 16.751349885115673,
+  "std_mape": 1.2043061908250667,
+  "best_seed": 42,
+  "all_mapes": [
+    15.523643316352457,
+    17.292440483994103,
+    18.856192496540245,
+    15.953696378939059,
+    16.130776749752496
+  ],
+  "version": "2.0.0"
+}

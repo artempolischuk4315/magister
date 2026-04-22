@@ -1,0 +1,56 @@
+@startuml
+class EnsemblePredictor {
+  - models: dict
+  - metadata: dict
+  - scaler
+  + load(ensemble_dir): EnsemblePredictor
+  + predict(daily, horizon, otb_available): dict
+  - _predict_sarimax(daily, horizon)
+  - _predict_ets(demand_series, horizon)
+  - _predict_tabular(daily, horizon, model_key)
+  - _predict_lstm(daily, horizon)
+  - _predict_stl_lgbm(daily, horizon)
+}
+
+class LSTMConfig {
+  + lstm_units_1: int
+  + lstm_units_2: int
+  + dropout_rate: float
+  + bidirectional: bool
+}
+class build_lstm_model <<function>>
+class train_lstm <<function>>
+
+class SARIMAParams <<dict>>
+class ETSParams <<dict>>
+class LightGBMModel <<joblib>>
+class CatBoostModel <<joblib>>
+class STLLightGBMModel <<joblib>>
+
+class PricingOptimizer <<module>> {
+  + optimize_pricing(...) [scipy SLSQP]
+}
+
+class ConformalIntervals <<module>> {
+  + conformal_prediction_intervals(...)
+  + adaptive_conformal_intervals(...)
+}
+
+EnsemblePredictor o-- SARIMAParams
+EnsemblePredictor o-- ETSParams
+EnsemblePredictor o-- LightGBMModel
+EnsemblePredictor o-- CatBoostModel
+EnsemblePredictor o-- STLLightGBMModel
+EnsemblePredictor o-- "LSTM (keras)" : keras.Model
+
+PricingOptimizer ..> EnsemblePredictor : споживає прогноз
+ConformalIntervals ..> EnsemblePredictor : формує інтервали
+
+note right of EnsemblePredictor
+  Поточна реалізація: методи-адаптери
+  в одному класі. Майбутній рефакторинг —
+  виділення спільного інтерфейсу
+  BaseForecaster з методами fit/predict/
+  save/load.
+end note
+@enduml

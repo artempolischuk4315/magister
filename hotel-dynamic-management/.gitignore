@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data (large files)
+data/raw/*.csv
+data/processed/*.parquet
+data/splits/*.parquet
+data/external/*.csv
+
+# Models (large files)
+models/best_model/*.keras
+models/best_model/*.h5
+models/best_model/*.joblib
+
+# MLflow
+mlruns/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Docker
+*.log

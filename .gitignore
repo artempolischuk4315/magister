@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ML-артефакти (великі, не для git)
+hotel-dynamic-management/.venv/
+hotel-dynamic-management/mlruns/
+hotel-dynamic-management/mlruns.db
+hotel-dynamic-management/mlflow.db
+hotel-dynamic-management/logs/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LibreOffice locks
+.~lock.*#
+
+# Playwright / MCP кеш
+.playwright-mcp/
+hotel-dynamic-management/test_screenshots/
+
+# Env
+.env
+.env.local

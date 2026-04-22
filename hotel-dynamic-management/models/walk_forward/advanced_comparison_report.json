@@ -1,0 +1,261 @@
+{
+  "metrics": {
+    "Seasonal Naïve": {
+      "n_folds": 56,
+      "mean_fold_mape": 26.359876583460522,
+      "std_fold_mape": 11.036236896693179,
+      "median_fold_mape": 24.220440538950957,
+      "min_fold_mape": 12.586460965093075,
+      "max_fold_mape": 58.740029174780396,
+      "pooled_mape": 26.35987658346052,
+      "pooled_mae": 25.433673469387756,
+      "pooled_rmse": 32.916328681636884,
+      "total_predictions": 392
+    },
+    "SARIMAX": {
+      "n_folds": 56,
+      "mean_fold_mape": 20.471156976727254,
+      "std_fold_mape": 8.843382807405378,
+      "median_fold_mape": 20.111280273098,
+      "min_fold_mape": 7.800237383294373,
+      "max_fold_mape": 48.38055947431628,
+      "pooled_mape": 20.471156976727258,
+      "pooled_mae": 19.364113196079767,
+      "pooled_rmse": 25.646014883696747,
+      "total_predictions": 392,
+      "pooled_mase": 0.7613573092139687,
+      "mean_fold_mase": 0.7868646996285855,
+      "std_fold_mase": 0.2501660641312846
+    },
+    "ETS": {
+      "n_folds": 56,
+      "mean_fold_mape": 20.680389180384207,
+      "std_fold_mape": 9.490430137472638,
+      "median_fold_mape": 18.694539395851002,
+      "min_fold_mape": 7.560227806947749,
+      "max_fold_mape": 54.78344249229027,
+      "pooled_mape": 20.680389180384207,
+      "pooled_mae": 19.365803472316234,
+      "pooled_rmse": 25.369965263585712,
+      "total_predictions": 392,
+      "pooled_mase": 0.7614237674170474,
+      "mean_fold_mase": 0.7851494265228525,
+      "std_fold_mase": 0.24637379061242407
+    },
+    "LightGBM": {
+      "n_folds": 56,
+      "mean_fold_mape": 21.945997651184346,
+      "std_fold_mape": 9.882786482138702,
+      "median_fold_mape": 21.130996861429843,
+      "min_fold_mape": 8.143171740200096,
+      "max_fold_mape": 58.82712165558439,
+      "pooled_mape": 21.945997651184342,
+      "pooled_mae": 20.980159851766743,
+      "pooled_rmse": 27.214765065637938,
+      "total_predictions": 392,
+      "pooled_mase": 0.8248969570604376,
+      "mean_fold_mase": 0.8593718431657542,
+      "std_fold_mase": 0.3220434361282837
+    },
+    "LSTM+RC": {
+      "n_folds": 56,
+      "mean_fold_mape": 21.690582042159342,
+      "std_fold_mape": 7.5441448774294475,
+      "median_fold_mape": 20.743914111137986,
+      "min_fold_mape": 7.854819759467251,
+      "max_fold_mape": 40.10663548581982,
+      "pooled_mape": 21.69058204215934,
+      "pooled_mae": 21.47422141214947,
+      "pooled_rmse": 27.766265555665864,
+      "total_predictions": 392,
+      "pooled_mase": 0.8443224466963482,
+      "mean_fold_mase": 0.8981370957113161,
+      "std_fold_mase": 0.375238483835572
+    },
+    "STL+LightGBM": {
+      "n_folds": 56,
+      "mean_fold_mape": 23.651261182798148,
+      "std_fold_mape": 8.175668104799348,
+      "median_fold_mape": 21.929356651300992,
+      "min_fold_mape": 8.752723818911686,
+      "max_fold_mape": 42.858023943899425,
+      "pooled_mape": 23.651261182798148,
+      "pooled_mae": 23.254482801230264,
+      "pooled_rmse": 29.63913390271386,
+      "total_predictions": 392,
+      "pooled_mase": 0.9143186818537876,
+      "mean_fold_mase": 0.9418438993292193,
+      "std_fold_mase": 0.21917688080576267
+    },
+    "Ensemble(old)": {
+      "n_folds": 56,
+      "mean_fold_mape": 20.75069002257685,
+      "std_fold_mape": 8.739678216757818,
+      "median_fold_mape": 19.14025206823454,
+      "min_fold_mape": 7.475048557734689,
+      "max_fold_mape": 46.421365746586744,
+      "pooled_mape": 20.750690022576848,
+      "pooled_mae": 19.91313513197974,
+      "pooled_rmse": 26.03311883863957,
+      "total_predictions": 392,
+      "pooled_mase": 0.7829437283586818,
+      "mean_fold_mase": 0.8156851709146553,
+      "std_fold_mase": 0.29875025128278654
+    },
+    "MPT Ensemble": {
+      "n_folds": 56,
+      "mean_fold_mape": 19.722689626756843,
+      "std_fold_mape": 8.646594573840346,
+      "median_fold_mape": 17.641576917971214,
+      "min_fold_mape": 6.262006883583888,
+      "max_fold_mape": 46.474355007212495,
+      "pooled_mape": 19.722689626756846,
+      "pooled_mae": 18.931246519654366,
+      "pooled_rmse": 25.2245740554689,
+      "total_predictions": 392,
+      "pooled_mase": 0.7443378772020572,
+      "mean_fold_mase": 0.7695133712303911,
+      "std_fold_mase": 0.26718449376467
+    },
+    "MPT Ensemble 5": {
+      "n_folds": 56,
+      "mean_fold_mape": 19.486435266508483,
+      "std_fold_mape": 7.850414324504418,
+      "median_fold_mape": 17.518173496888476,
+      "min_fold_mape": 6.683566610441175,
+      "max_fold_mape": 40.573524493146365,
+      "pooled_mape": 19.486435266508483,
+      "pooled_mae": 18.928968791201065,
+      "pooled_rmse": 25.19986096774959,
+      "total_predictions": 392,
+      "pooled_mase": 0.7442483215798212,
+      "mean_fold_mase": 0.7637647462366458,
+      "std_fold_mase": 0.2294958859101019
+    },
+    "Stacking": {
+      "n_folds": 56,
+      "mean_fold_mape": 21.335305594751556,
+      "std_fold_mape": 10.573860818047185,
+      "median_fold_mape": 19.314542384459397,
+      "min_fold_mape": 6.262006883583888,
+      "max_fold_mape": 53.96948087973642,
+      "pooled_mape": 21.335305594751556,
+      "pooled_mae": 19.781185965777425,
+      "pooled_rmse": 25.86779709291928,
+      "total_predictions": 392,
+      "pooled_mase": 0.7777557571298647,
+      "mean_fold_mase": 0.8106727087884368,
+      "std_fold_mase": 0.30059304128582737
+    },
+    "Stacking 5": {
+      "n_folds": 56,
+      "mean_fold_mape": 21.336991297031975,
+      "std_fold_mape": 10.505215846012602,
+      "median_fold_mape": 18.73126969697998,
+      "min_fold_mape": 6.683566610441169,
+      "max_fold_mape": 53.003288061493656,
+      "pooled_mape": 21.33699129703197,
+      "pooled_mae": 19.862838158276592,
+      "pooled_rmse": 25.84219329429068,
+      "total_predictions": 392,
+      "pooled_mase": 0.7809661542672441,
+      "mean_fold_mase": 0.8055633978577033,
+      "std_fold_mase": 0.26171073665772615
+    }
+  },
+  "dm_tests": [
+    {
+      "model_1": "SARIMAX",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 1.1711967058988821,
+      "p_value": 0.24223295549365664,
+      "significance": "ns",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "ETS",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 0.4471161342801492,
+      "p_value": 0.6550387804058118,
+      "significance": "ns",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "LightGBM",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 2.816452929696632,
+      "p_value": 0.005101798818490932,
+      "significance": "***",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "LSTM+RC",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 4.137005348416427,
+      "p_value": 4.310566252940795e-05,
+      "significance": "***",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "STL+LightGBM",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 5.447683063079123,
+      "p_value": 9.043765780702984e-08,
+      "significance": "***",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "Ensemble(old)",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 2.5908738437543657,
+      "p_value": 0.009931376959479543,
+      "significance": "***",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "MPT Ensemble",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 0.10819313843278433,
+      "p_value": 0.9138979854411038,
+      "significance": "ns",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "Stacking",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 1.1372307688149954,
+      "p_value": 0.2561382613916747,
+      "significance": "ns",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "Stacking 5",
+      "model_2": "MPT Ensemble 5",
+      "dm_statistic": 1.2561112241118881,
+      "p_value": 0.2098256588267735,
+      "significance": "ns",
+      "better_model": "MPT Ensemble 5"
+    },
+    {
+      "model_1": "Ensemble(old)",
+      "model_2": "MPT Ensemble",
+      "dm_statistic": 2.567586456567531,
+      "p_value": 0.010611783520517504,
+      "significance": "**",
+      "better_model": "MPT Ensemble"
+    }
+  ],
+  "mpt_avg_weights": {
+    "SARIMAX": 0.3612952311127103,
+    "ETS": 0.16478982011768264,
+    "LightGBM": 0.25887129317010205,
+    "LSTM+RC": 0.21504365559980837
+  },
+  "mpt5_avg_weights": {
+    "SARIMAX": 0.2085818760012933,
+    "ETS": 0.2159746957110285,
+    "LightGBM": 0.11698214627781313,
+    "LSTM+RC": 0.21110186282014126,
+    "STL+LightGBM": 0.24735941918980645
+  }
+}

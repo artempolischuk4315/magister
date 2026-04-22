@@ -1,0 +1,78 @@
+{
+  "mode": "fine_tune",
+  "metrics": {
+    "n_folds": 56,
+    "mean_fold_mape": 26.359876583460522,
+    "std_fold_mape": 11.036236896693179,
+    "median_fold_mape": 24.220440538950957,
+    "min_fold_mape": 12.586460965093075,
+    "max_fold_mape": 58.740029174780396,
+    "pooled_mape": 26.35987658346052,
+    "pooled_mae": 25.433673469387756,
+    "pooled_rmse": 32.916328681636884,
+    "total_predictions": 392
+  },
+  "segments": {
+    "weekday_vs_weekend": {
+      "Будні": {
+        "count": 280,
+        "mape": 26.154501701223612
+      },
+      "Вихідні": {
+        "count": 112,
+        "mape": 26.87331378905279
+      }
+    },
+    "season": {
+      "Високий сезон": {
+        "count": 150,
+        "mape": 23.22597963421306
+      },
+      "Низький сезон": {
+        "count": 242,
+        "mape": 28.302374692498205
+      }
+    },
+    "forecast_day": {
+      "День 1": {
+        "count": 56,
+        "mape": 26.424708734190432
+      },
+      "День 2": {
+        "count": 56,
+        "mape": 24.76338163259657
+      },
+      "День 3": {
+        "count": 56,
+        "mape": 29.312257479954074
+      },
+      "День 4": {
+        "count": 56,
+        "mape": 24.434370098151515
+      },
+      "День 5": {
+        "count": 56,
+        "mape": 21.10464480428349
+      },
+      "День 6": {
+        "count": 56,
+        "mape": 24.968093475458698
+      },
+      "День 7": {
+        "count": 56,
+        "mape": 33.511679859588874
+      }
+    }
+  },
+  "config": {
+    "model_type": "naive",
+    "hotel_type": "combined",
+    "initial_train_size": 400,
+    "step": 7,
+    "horizon": 7,
+    "n_features": 0,
+    "season_features": "none",
+    "residual_correction": false,
+    "residual_alpha": null
+  }
+}

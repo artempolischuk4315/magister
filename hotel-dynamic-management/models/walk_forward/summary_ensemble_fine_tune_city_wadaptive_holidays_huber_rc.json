@@ -1,0 +1,92 @@
+{
+  "mode": "fine_tune",
+  "metrics": {
+    "n_folds": 56,
+    "mean_fold_mape": 23.67441718876296,
+    "std_fold_mape": 7.689260818142858,
+    "median_fold_mape": 22.42871841638036,
+    "min_fold_mape": 10.895496521390648,
+    "max_fold_mape": 42.17410176422797,
+    "pooled_mape": 23.67441718876296,
+    "pooled_mae": 14.435359924991422,
+    "pooled_rmse": 19.294136970869772,
+    "total_predictions": 392
+  },
+  "segments": {
+    "weekday_vs_weekend": {
+      "Будні": {
+        "count": 280,
+        "mape": 22.780549463802853
+      },
+      "Вихідні": {
+        "count": 112,
+        "mape": 25.90908650116322
+      }
+    },
+    "season": {
+      "Високий сезон": {
+        "count": 150,
+        "mape": 20.58619626482174
+      },
+      "Низький сезон": {
+        "count": 242,
+        "mape": 25.58860371186702
+      }
+    },
+    "forecast_day": {
+      "День 1": {
+        "count": 56,
+        "mape": 19.460452790332063
+      },
+      "День 2": {
+        "count": 56,
+        "mape": 18.86529219098409
+      },
+      "День 3": {
+        "count": 56,
+        "mape": 27.515275530375906
+      },
+      "День 4": {
+        "count": 56,
+        "mape": 24.302897471950537
+      },
+      "День 5": {
+        "count": 56,
+        "mape": 18.665286811292983
+      },
+      "День 6": {
+        "count": 56,
+        "mape": 28.617859805181574
+      },
+      "День 7": {
+        "count": 56,
+        "mape": 28.293855721223547
+      }
+    }
+  },
+  "config": {
+    "model_type": "ensemble",
+    "hotel_type": "city",
+    "initial_train_size": 400,
+    "step": 7,
+    "horizon": 7,
+    "n_features": 16,
+    "season_features": "holidays",
+    "residual_correction": true,
+    "residual_alpha": 0.5,
+    "ensemble_weight": "adaptive",
+    "window_size": 14,
+    "lstm_units_1": 128,
+    "lstm_units_2": 64,
+    "dropout": 0.3,
+    "lstm_learning_rate": 0.001,
+    "loss": "huber",
+    "huber_delta": 0.3,
+    "log_transform": false,
+    "scaler_type": "minmax",
+    "lgbm_n_estimators": 300,
+    "lgbm_max_depth": 7,
+    "lgbm_learning_rate": 0.05,
+    "lgbm_num_leaves": 31
+  }
+}

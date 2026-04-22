@@ -1,0 +1,118 @@
+{
+  "metrics": {
+    "Seasonal Naïve": {
+      "n_folds": 56,
+      "mean_fold_mape": 26.359876583460522,
+      "std_fold_mape": 11.036236896693179,
+      "median_fold_mape": 24.220440538950957,
+      "min_fold_mape": 12.586460965093075,
+      "max_fold_mape": 58.740029174780396,
+      "pooled_mape": 26.35987658346052,
+      "pooled_mae": 25.433673469387756,
+      "pooled_rmse": 32.916328681636884,
+      "total_predictions": 392
+    },
+    "SARIMAX": {
+      "n_folds": 56,
+      "mean_fold_mape": 20.471156976727254,
+      "std_fold_mape": 8.843382807405378,
+      "median_fold_mape": 20.111280273098,
+      "min_fold_mape": 7.800237383294373,
+      "max_fold_mape": 48.38055947431628,
+      "pooled_mape": 20.471156976727258,
+      "pooled_mae": 19.364113196079767,
+      "pooled_rmse": 25.646014883696747,
+      "total_predictions": 392,
+      "pooled_mase": 0.7613573092139687,
+      "mean_fold_mase": 0.7868646996285855,
+      "std_fold_mase": 0.2501660641312846
+    },
+    "LightGBM": {
+      "n_folds": 56,
+      "mean_fold_mape": 21.945997651184346,
+      "std_fold_mape": 9.882786482138702,
+      "median_fold_mape": 21.130996861429843,
+      "min_fold_mape": 8.143171740200096,
+      "max_fold_mape": 58.82712165558439,
+      "pooled_mape": 21.945997651184342,
+      "pooled_mae": 20.980159851766743,
+      "pooled_rmse": 27.214765065637938,
+      "total_predictions": 392,
+      "pooled_mase": 0.8248969570604376,
+      "mean_fold_mase": 0.8593718431657542,
+      "std_fold_mase": 0.3220434361282837
+    },
+    "LSTM+RC": {
+      "n_folds": 56,
+      "mean_fold_mape": 21.540128501409754,
+      "std_fold_mape": 7.821329512228911,
+      "median_fold_mape": 20.008932298741502,
+      "min_fold_mape": 8.108045418624814,
+      "max_fold_mape": 45.73900047718739,
+      "pooled_mape": 21.540128501409757,
+      "pooled_mae": 21.278027530588513,
+      "pooled_rmse": 27.834631093706445,
+      "total_predictions": 392,
+      "pooled_mase": 0.8366085047132094,
+      "mean_fold_mase": 0.8866696263777255,
+      "std_fold_mase": 0.3810926885215252
+    },
+    "Ensemble": {
+      "n_folds": 56,
+      "mean_fold_mape": 20.122971048903512,
+      "std_fold_mape": 8.315056898020924,
+      "median_fold_mape": 19.272497812888002,
+      "min_fold_mape": 4.8478714555711075,
+      "max_fold_mape": 43.627345542066706,
+      "pooled_mape": 20.122971048903512,
+      "pooled_mae": 19.39414569815262,
+      "pooled_rmse": 25.50253149214617,
+      "total_predictions": 392,
+      "pooled_mase": 0.7625381257448172,
+      "mean_fold_mase": 0.7921186713675554,
+      "std_fold_mase": 0.29273999579339455
+    }
+  },
+  "dm_tests": [
+    {
+      "model_1": "Seasonal Naïve",
+      "model_2": "Ensemble",
+      "dm_statistic": 5.092184531746886,
+      "p_value": 5.514818599561266e-07,
+      "significance": "***",
+      "better_model": "Ensemble"
+    },
+    {
+      "model_1": "SARIMAX",
+      "model_2": "Ensemble",
+      "dm_statistic": 0.3509199610314154,
+      "p_value": 0.7258373920718437,
+      "significance": "ns",
+      "better_model": "Ensemble"
+    },
+    {
+      "model_1": "LightGBM",
+      "model_2": "Ensemble",
+      "dm_statistic": 3.5173926726726905,
+      "p_value": 0.0004869935090496824,
+      "significance": "***",
+      "better_model": "Ensemble"
+    },
+    {
+      "model_1": "LSTM+RC",
+      "model_2": "Ensemble",
+      "dm_statistic": 2.5247158719063494,
+      "p_value": 0.011973952786309638,
+      "significance": "**",
+      "better_model": "Ensemble"
+    },
+    {
+      "model_1": "SARIMAX",
+      "model_2": "LSTM+RC",
+      "dm_statistic": -2.0142538482509975,
+      "p_value": 0.04466723505842296,
+      "significance": "**",
+      "better_model": "SARIMAX"
+    }
+  ]
+}

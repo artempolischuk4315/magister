@@ -1,0 +1,45 @@
+@startuml
+package "Data" {
+  [loader]
+  [preprocessing]
+  [time_series]
+  [feature_engineering]
+  [external_features]
+  [otb_features]
+}
+package "Features" {
+  [selection]
+}
+package "Models" as MP {
+  [baseline_SARIMAX_ETS_STL]
+  [lightgbm_model]
+  [catboost_model]
+  [lstm_model]
+  [evaluation]
+}
+package "Ensemble" {
+  [EnsemblePredictor]
+}
+package "Pricing" {
+  [pricing_SLSQP]
+}
+package "Service" {
+  [FastAPI]
+  [Streamlit]
+}
+database "Storage" as S
+
+[loader] --> [preprocessing]
+[preprocessing] --> [time_series]
+[time_series] --> [feature_engineering]
+[external_features] --> [feature_engineering]
+[otb_features] --> [feature_engineering]
+[feature_engineering] --> [selection]
+[selection] --> MP
+MP --> [EnsemblePredictor]
+[EnsemblePredictor] --> [pricing_SLSQP]
+[EnsemblePredictor] --> [FastAPI]
+[pricing_SLSQP] --> [FastAPI]
+[FastAPI] --> [Streamlit]
+[EnsemblePredictor] ..> S
+@enduml

@@ -1,0 +1,8 @@
+Defaulting to user installation because normal site-packages is not writeable
+Collecting holidays
+  Downloading holidays-0.92-py3-none-any.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 7.4 MB/s eta 0:00:00
+Requirement already satisfied: python-dateutil<3,>=2.9.0.post0 in /home/ArtemP/.local/lib/python3.10/site-packages (from holidays) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in /usr/lib/python3/dist-packages (from python-dateutil<3,>=2.9.0.post0->holidays) (1.16.0)
+Installing collected packages: holidays
+Successfully installed holidays-0.92

@@ -1,0 +1,63 @@
+@startuml lstm_architecture
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 10
+
+skinparam rectangle {
+    BackgroundColor<<input>> #E8F0FE
+    BorderColor<<input>> #4285F4
+    BackgroundColor<<lstm>> #FFF3E0
+    BorderColor<<lstm>> #FB8C00
+    BackgroundColor<<dropout>> #F3E5F5
+    BorderColor<<dropout>> #AB47BC
+    BackgroundColor<<dense>> #E8F5E9
+    BorderColor<<dense>> #43A047
+    BackgroundColor<<output>> #FCE4EC
+    BorderColor<<output>> #E53935
+}
+
+rectangle "**Вхідний шар**\n14 днів x 12 ознак\n(W=14, F=12)" <<input>> as IN
+
+rectangle "**BiLSTM — шар 1**\n128 нейронів x 2 напрямки\nвихід: 14 x 256" <<lstm>> as L1
+
+rectangle "**Dropout**\nвимкнення 30% нейронів" <<dropout>> as D1
+
+rectangle "**BiLSTM — шар 2**\n64 нейрони x 2 напрямки\nвихід: 128" <<lstm>> as L2
+
+rectangle "**Dropout**\nвимкнення 30% нейронів" <<dropout>> as D2
+
+rectangle "**Повнозв'язний шар**\n32 нейрони, ReLU" <<dense>> as FC
+
+rectangle "**Вихідний шар**\n7 нейронів = 7 днів прогнозу" <<output>> as OUT
+
+IN -down-> L1
+L1 -down-> D1
+D1 -down-> L2
+L2 -down-> D2
+D2 -down-> FC
+FC -down-> OUT
+
+note right of L1
+  Двонаправлений:
+  аналізує послідовність
+  від початку до кінця
+  та у зворотному
+  напрямку
+end note
+
+note right of D1
+  Регуляризація:
+  запобігає
+  перенавчанню
+end note
+
+note left of FC
+  Функція Хубера
+  (delta=0.3) замість
+  MSE — стійкість
+  до аномалій
+end note
+
+@enduml

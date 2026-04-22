@@ -1,0 +1,31 @@
+@startuml
+node "Host (Linux)" {
+  node "Docker Compose" {
+    [api]
+    [dashboard]
+    [mlflow]
+  }
+  folder "volumes" {
+    [models]
+    [data]
+    [mlruns]
+  }
+}
+cloud "External services" {
+  [Meteostat]
+  [GoogleTrends]
+}
+cloud "Future integrations" {
+  [PMS_API]
+  [ChannelManager]
+}
+[api] --> [models]
+[api] --> [data]
+[dashboard] --> [api]
+[api] ..> [mlflow]
+[mlflow] --> [mlruns]
+[api] ..> [Meteostat]
+[api] ..> [GoogleTrends]
+[api] ..> [PMS_API]
+[api] ..> [ChannelManager]
+@enduml

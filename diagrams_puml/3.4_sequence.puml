@@ -1,0 +1,33 @@
+@startuml
+actor Client
+participant "FastAPI\n(main.py)" as API
+participant "EnsemblePredictor" as ENS
+participant "pricing.py\n(SLSQP)" as OPT
+database "models/ensemble" as M
+
+== Завантаження при старті ==
+API -> ENS : EnsemblePredictor.load()
+ENS -> M : sarimax_params.json, ets_params.json,\nlightgbm, catboost, lstm, stl_lgbm
+M --> ENS : артефакти
+ENS --> API : ready
+
+== Запит прогнозу ==
+Client -> API : POST /api/v1/predict/demand
+API -> ENS : predict(daily, horizon, otb_available)
+ENS -> ENS : _predict_sarimax
+ENS -> ENS : _predict_ets
+ENS -> ENS : _predict_tabular (LGBM)
+ENS -> ENS : _predict_tabular (CatBoost)
+ENS -> ENS : _predict_lstm
+ENS -> ENS : _predict_stl_lgbm
+note right of ENS: виклики послідовні
+ENS --> API : predicted_demand, tier_used,\nmodel_weights, per_model_predictions
+
+== Запит оптимізації ціни ==
+Client -> API : POST /api/v1/optimize/pricing
+API -> ENS : predict(...) для потрібних днів
+ENS --> API : predicted_demand
+API -> OPT : optimize_pricing(demand, room_types, ...)
+OPT --> API : optimal_prices, revenue_improvement_pct
+API --> Client : PricingResponse
+@enduml
